@@ -172,14 +172,18 @@ TEST(mockSqlite3Test, injects_c_callsite_and_marks_function_pointer_as_unknown)
                 sqlite3_app_sqlite3_initialize(StrEq(namespace_test_caller_file()), namespace_test_caller_line(),
                                                StrEq("namespace_test_direct_call")))
         .WillOnce(Return(
-            SQLITE_OK)); // [Pre-Assert確認_正常系] - C 呼び出し元の情報を伴って sqlite3_app_sqlite3_initialize を呼び出す。
+            SQLITE_OK)); // [Pre-Assert確認_正常系] - C 呼び出し元のファイル名、行番号、関数名 "namespace_test_direct_call" を指定して sqlite3_app_sqlite3_initialize() が 1 回呼び出されること。
+                         // [Pre-Assert手順] - sqlite3_app_sqlite3_initialize() から SQLITE_OK を返す。
     EXPECT_CALL(mock_sqlite3, sqlite3_app_sqlite3_initialize(StrEq(namespace_test_cpp_caller_file()),
                                                              namespace_test_cpp_caller_line(),
                                                              StrEq("namespace_test_cpp_direct_call")))
         .WillOnce(Return(
-            SQLITE_OK)); // [Pre-Assert確認_正常系] - C++ 呼び出し元の情報を伴って sqlite3_app_sqlite3_initialize を呼び出す。
+            SQLITE_OK)); // [Pre-Assert確認_正常系] - C++ 呼び出し元のファイル名、行番号、関数名 "namespace_test_cpp_direct_call" を指定して sqlite3_app_sqlite3_initialize() が 1 回呼び出されること。
+                         // [Pre-Assert手順] - sqlite3_app_sqlite3_initialize() から SQLITE_OK を返す。
     EXPECT_CALL(mock_sqlite3, sqlite3_app_sqlite3_initialize(StrEq("<unknown>"), 0, StrEq("<unknown>")))
-        .WillOnce(Return(SQLITE_ERROR)); // [Pre-Assert確認_正常系] - 関数ポインター経由の取得不能値を受け取る。
+        .WillOnce(Return(
+            SQLITE_ERROR)); // [Pre-Assert確認_正常系] - "<unknown>"、0、"<unknown>" を指定して sqlite3_app_sqlite3_initialize() が 1 回呼び出されること。(関数ポインター経由で呼び出し元の情報が取得できないことの確認)
+                            // [Pre-Assert手順] - sqlite3_app_sqlite3_initialize() から SQLITE_ERROR を返す。
 
     // Act
     const int direct_result = namespace_test_direct_call();
@@ -225,7 +229,9 @@ TEST(mockSqlite3Test, preserves_variadic_caller_information)
     EXPECT_CALL(mock, sqlite3_app_sqlite3_config(
                           ::testing::StrEq(namespace_test_caller_file()), namespace_test_variadic_line(),
                           ::testing::StrEq("namespace_test_variadic_call"), SQLITE_CONFIG_SERIALIZED, ::testing::_))
-        .WillOnce(::testing::Return(17)); // [Pre-Assert確認_正常系] - 可変長引数の入口が呼び出し元を維持すること。
+        .WillOnce(::testing::Return(
+            17)); // [Pre-Assert確認_正常系] - 呼び出し元のファイル名、行番号、関数名 "namespace_test_variadic_call"、SQLITE_CONFIG_SERIALIZED を指定して sqlite3_app_sqlite3_config() が 1 回呼び出されること。(可変長引数の入口が呼び出し元の情報を維持することの確認)
+                  // [Pre-Assert手順] - sqlite3_app_sqlite3_config() から 17 を返す。
 
     // Act / Assert
     EXPECT_EQ(17, namespace_test_variadic_call()); // [確認_正常系] - 設定した戻り値を返すこと。
