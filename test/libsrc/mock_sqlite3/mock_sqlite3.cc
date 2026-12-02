@@ -17,8 +17,9 @@ Mock_sqlite3 *_mock_sqlite3 = nullptr;
 namespace
 {
 
-template <typename T> void trace_result(const char *func, const char *caller_file, const int caller_line,
-                                       const char *caller_function, const T value)
+template <typename T>
+void trace_result(const char *func, const char *caller_file, const int caller_line, const char *caller_function,
+                  const T value)
 {
     if (getTraceLevel() <= TRACE_NONE)
     {
@@ -65,13 +66,15 @@ void trace_void(const char *func, const char *caller_file, const int caller_line
 
 #define MOCK_SQLITE3_EXPAND(...) __VA_ARGS__
 
-#define MOCK_SQLITE3_RET(return_type, original_name, api_name, parameters, arguments, mock_parameters, mock_arguments, matchers) \
+#define MOCK_SQLITE3_RET(return_type, original_name, api_name, parameters, arguments, mock_parameters, mock_arguments, \
+                         matchers) \
     return_type delegate_real_##api_name mock_parameters \
     { \
         (void)caller_file; \
         (void)caller_line; \
         (void)caller_function; \
-        static auto real_fn = reinterpret_cast<decltype(&api_name)>(resolveSharedSymbolOrExit(kLibSqlite3Name, #api_name)); \
+        static auto real_fn = \
+            reinterpret_cast<decltype(&api_name)>(resolveSharedSymbolOrExit(kLibSqlite3Name, #api_name)); \
         return real_fn arguments; \
     } \
     MOCK_SQLITE3_IMPL(return_type, api_name, MOCK_SQLITE3_EXPAND parameters) \
@@ -92,13 +95,15 @@ void trace_void(const char *func, const char *caller_file, const int caller_line
         return return_value; \
     }
 
-#define MOCK_SQLITE3_VOID(return_type, original_name, api_name, parameters, arguments, mock_parameters, mock_arguments, matchers) \
+#define MOCK_SQLITE3_VOID(return_type, original_name, api_name, parameters, arguments, mock_parameters, \
+                          mock_arguments, matchers) \
     return_type delegate_real_##api_name mock_parameters \
     { \
         (void)caller_file; \
         (void)caller_line; \
         (void)caller_function; \
-        static auto real_fn = reinterpret_cast<decltype(&api_name)>(resolveSharedSymbolOrExit(kLibSqlite3Name, #api_name)); \
+        static auto real_fn = \
+            reinterpret_cast<decltype(&api_name)>(resolveSharedSymbolOrExit(kLibSqlite3Name, #api_name)); \
         real_fn arguments; \
     } \
     MOCK_SQLITE3_IMPL(return_type, api_name, MOCK_SQLITE3_EXPAND parameters) \
@@ -126,22 +131,32 @@ void trace_void(const char *func, const char *caller_file, const int caller_line
 
 Mock_sqlite3::Mock_sqlite3()
 {
-#define MOCK_SQLITE3_RET(return_type, original_name, api_name, parameters, arguments, mock_parameters, mock_arguments, matchers) \
+#define MOCK_SQLITE3_RET(return_type, original_name, api_name, parameters, arguments, mock_parameters, mock_arguments, \
+                         matchers) \
     ON_CALL(*this, api_name matchers).WillByDefault(Invoke(delegate_real_##api_name));
-#define MOCK_SQLITE3_VOID(return_type, original_name, api_name, parameters, arguments, mock_parameters, mock_arguments, matchers) \
+#define MOCK_SQLITE3_VOID(return_type, original_name, api_name, parameters, arguments, mock_parameters, \
+                          mock_arguments, matchers) \
     ON_CALL(*this, api_name matchers).WillByDefault(Invoke(delegate_real_##api_name));
 #include <mock_sqlite3_api_table.h>
 #undef MOCK_SQLITE3_VOID
 #undef MOCK_SQLITE3_RET
 
-    ON_CALL(*this, sqlite3_app_sqlite3_config(_, _, _, _, _)).WillByDefault(Invoke(delegate_real_sqlite3_app_sqlite3_config));
-    ON_CALL(*this, sqlite3_app_sqlite3_db_config(_, _, _, _, _, _)).WillByDefault(Invoke(delegate_real_sqlite3_app_sqlite3_db_config));
-    ON_CALL(*this, sqlite3_app_sqlite3_mprintf(_, _, _, _, _)).WillByDefault(Invoke(delegate_real_sqlite3_app_sqlite3_mprintf));
-    ON_CALL(*this, sqlite3_app_sqlite3_snprintf(_, _, _, _, _, _, _)).WillByDefault(Invoke(delegate_real_sqlite3_app_sqlite3_snprintf));
-    ON_CALL(*this, sqlite3_app_sqlite3_str_appendf(_, _, _, _, _, _)).WillByDefault(Invoke(delegate_real_sqlite3_app_sqlite3_str_appendf));
-    ON_CALL(*this, sqlite3_app_sqlite3_log(_, _, _, _, _, _)).WillByDefault(Invoke(delegate_real_sqlite3_app_sqlite3_log));
-    ON_CALL(*this, sqlite3_app_sqlite3_test_control(_, _, _, _, _)).WillByDefault(Invoke(delegate_real_sqlite3_app_sqlite3_test_control));
-    ON_CALL(*this, sqlite3_app_sqlite3_vtab_config(_, _, _, _, _, _)).WillByDefault(Invoke(delegate_real_sqlite3_app_sqlite3_vtab_config));
+    ON_CALL(*this, sqlite3_app_sqlite3_config(_, _, _, _, _))
+        .WillByDefault(Invoke(delegate_real_sqlite3_app_sqlite3_config));
+    ON_CALL(*this, sqlite3_app_sqlite3_db_config(_, _, _, _, _, _))
+        .WillByDefault(Invoke(delegate_real_sqlite3_app_sqlite3_db_config));
+    ON_CALL(*this, sqlite3_app_sqlite3_mprintf(_, _, _, _, _))
+        .WillByDefault(Invoke(delegate_real_sqlite3_app_sqlite3_mprintf));
+    ON_CALL(*this, sqlite3_app_sqlite3_snprintf(_, _, _, _, _, _, _))
+        .WillByDefault(Invoke(delegate_real_sqlite3_app_sqlite3_snprintf));
+    ON_CALL(*this, sqlite3_app_sqlite3_str_appendf(_, _, _, _, _, _))
+        .WillByDefault(Invoke(delegate_real_sqlite3_app_sqlite3_str_appendf));
+    ON_CALL(*this, sqlite3_app_sqlite3_log(_, _, _, _, _, _))
+        .WillByDefault(Invoke(delegate_real_sqlite3_app_sqlite3_log));
+    ON_CALL(*this, sqlite3_app_sqlite3_test_control(_, _, _, _, _))
+        .WillByDefault(Invoke(delegate_real_sqlite3_app_sqlite3_test_control));
+    ON_CALL(*this, sqlite3_app_sqlite3_vtab_config(_, _, _, _, _, _))
+        .WillByDefault(Invoke(delegate_real_sqlite3_app_sqlite3_vtab_config));
     TESTFW_REGISTER_MOCK_INSTANCE(_mock_sqlite3);
 }
 

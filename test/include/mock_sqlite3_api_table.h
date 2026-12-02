@@ -11,6 +11,8 @@
     #error MOCK_SQLITE3_VOID must be defined before including mock_sqlite3_api_table.h
 #endif
 
+/* API 表は 1 行に 1 つの API を並べる表のため、clang-format の折り返しの対象から外す。 */
+/* clang-format off */
 #if defined(_WIN32)
 MOCK_SQLITE3_RET(int, sqlite3_win32_set_directory, sqlite3_app_sqlite3_win32_set_directory, (unsigned long type, void *value), (type, value), (const char *caller_file, int caller_line, const char *caller_function, unsigned long type, void *value), (caller_file, caller_line, caller_function, type, value), (_, _, _, _, _))
 MOCK_SQLITE3_RET(int, sqlite3_win32_set_directory8, sqlite3_app_sqlite3_win32_set_directory8, (unsigned long type, const char *value), (type, value), (const char *caller_file, int caller_line, const char *caller_function, unsigned long type, const char *value), (caller_file, caller_line, caller_function, type, value), (_, _, _, _, _))
@@ -330,3 +332,4 @@ MOCK_SQLITE3_RET(int, sqlite3_wal_autocheckpoint, sqlite3_app_sqlite3_wal_autoch
 MOCK_SQLITE3_RET(int, sqlite3_wal_checkpoint, sqlite3_app_sqlite3_wal_checkpoint, (sqlite3 * db, const char *zDb), (db, zDb), (const char *caller_file, int caller_line, const char *caller_function, sqlite3 * db, const char *zDb), (caller_file, caller_line, caller_function, db, zDb), (_, _, _, _, _))
 MOCK_SQLITE3_RET(int, sqlite3_wal_checkpoint_v2, sqlite3_app_sqlite3_wal_checkpoint_v2, (sqlite3 * db, const char *zDb, int eMode, int *pnLog, int *pnCkpt), (db, zDb, eMode, pnLog, pnCkpt), (const char *caller_file, int caller_line, const char *caller_function, sqlite3 * db, const char *zDb, int eMode, int *pnLog, int *pnCkpt), (caller_file, caller_line, caller_function, db, zDb, eMode, pnLog, pnCkpt), (_, _, _, _, _, _, _, _))
 MOCK_SQLITE3_RET(void *, sqlite3_wal_hook, sqlite3_app_sqlite3_wal_hook, (sqlite3 * arg1, int (*arg2)(void *, sqlite3 *, const char *, int), void *arg3), (arg1, arg2, arg3), (const char *caller_file, int caller_line, const char *caller_function, sqlite3 * arg1, int (*arg2)(void *, sqlite3 *, const char *, int), void *arg3), (caller_file, caller_line, caller_function, arg1, arg2, arg3), (_, _, _, _, _, _))
+/* clang-format on */
