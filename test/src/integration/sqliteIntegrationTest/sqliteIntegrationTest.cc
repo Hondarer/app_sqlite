@@ -26,9 +26,8 @@ TEST_F(sqliteIntegrationTest, exec_create_insert_select_roundtrip)
     // [手順] - CREATE TABLE 文を指定して sqlite3_app_sqlite3_exec() を呼び出す。
     int create_rc = sqlite3_app_sqlite3_exec(db, "CREATE TABLE t (id INTEGER, name TEXT)", nullptr, nullptr, nullptr);
     // Assert_2
-    ASSERT_EQ(
-        SQLITE_OK,
-        create_rc); // [確認_正常系] - CREATE TABLE 実行時の sqlite3_app_sqlite3_exec() の戻り値が SQLITE_OK であること。
+    // [確認_正常系] - CREATE TABLE 実行時の sqlite3_app_sqlite3_exec() の戻り値が SQLITE_OK であること。
+    ASSERT_EQ(SQLITE_OK, create_rc);
 
     // Act_3
     // [手順] - INSERT 文を指定して sqlite3_app_sqlite3_exec() を呼び出す。
@@ -36,9 +35,8 @@ TEST_F(sqliteIntegrationTest, exec_create_insert_select_roundtrip)
         sqlite3_app_sqlite3_exec(db, "INSERT INTO t (id, name) VALUES (1, 'sqlite')", nullptr, nullptr, nullptr);
 
     // Assert_3
-    ASSERT_EQ(
-        SQLITE_OK,
-        insert_rc); // [確認_正常系] - INSERT 実行時の sqlite3_app_sqlite3_exec() の戻り値が SQLITE_OK であること。
+    // [確認_正常系] - INSERT 実行時の sqlite3_app_sqlite3_exec() の戻り値が SQLITE_OK であること。
+    ASSERT_EQ(SQLITE_OK, insert_rc);
 
     // Act_4
     sqlite3_stmt *stmt = nullptr;
@@ -55,12 +53,10 @@ TEST_F(sqliteIntegrationTest, exec_create_insert_select_roundtrip)
     const unsigned char *actual_ret_name = sqlite3_app_sqlite3_column_text(stmt, 1);
 
     // Assert_4
-    EXPECT_EQ(
-        1, actual_ret_id); // [確認_正常系] - id 列に対する sqlite3_app_sqlite3_column_int() の戻り値が 1 であること。
-    EXPECT_STREQ(
-        "sqlite",
-        reinterpret_cast<const char *>(
-            actual_ret_name)); // [確認_正常系] - name 列に対する sqlite3_app_sqlite3_column_text() の戻り値が "sqlite" であること。
+    // [確認_正常系] - id 列に対する sqlite3_app_sqlite3_column_int() の戻り値が 1 であること。
+    EXPECT_EQ(1, actual_ret_id);
+    // [確認_正常系] - name 列に対する sqlite3_app_sqlite3_column_text() の戻り値が "sqlite" であること。
+    EXPECT_STREQ("sqlite", reinterpret_cast<const char *>(actual_ret_name));
 
     // Cleanup
     sqlite3_app_sqlite3_finalize(stmt);
@@ -111,9 +107,8 @@ TEST_F(sqliteIntegrationTest, prepared_statement_bind_int_and_text)
     int step_rc = sqlite3_app_sqlite3_step(stmt);
 
     // Assert
-    EXPECT_EQ(
-        SQLITE_DONE,
-        step_rc); // [確認_正常系] - INSERT 実行時の sqlite3_app_sqlite3_step() の戻り値が SQLITE_DONE であること。
+    // [確認_正常系] - INSERT 実行時の sqlite3_app_sqlite3_step() の戻り値が SQLITE_DONE であること。
+    EXPECT_EQ(SQLITE_DONE, step_rc);
 
     // Act_2
     sqlite3_stmt *select_stmt = nullptr;
@@ -129,13 +124,10 @@ TEST_F(sqliteIntegrationTest, prepared_statement_bind_int_and_text)
     const unsigned char *actual_ret_bound_name = sqlite3_app_sqlite3_column_text(select_stmt, 1);
 
     // Assert_2
-    EXPECT_EQ(
-        42,
-        actual_ret_bound_id); // [確認_正常系] - id 列に対する sqlite3_app_sqlite3_column_int() の戻り値が 42 であること。
-    EXPECT_STREQ(
-        "bound",
-        reinterpret_cast<const char *>(
-            actual_ret_bound_name)); // [確認_正常系] - name 列に対する sqlite3_app_sqlite3_column_text() の戻り値が "bound" であること。
+    // [確認_正常系] - id 列に対する sqlite3_app_sqlite3_column_int() の戻り値が 42 であること。
+    EXPECT_EQ(42, actual_ret_bound_id);
+    // [確認_正常系] - name 列に対する sqlite3_app_sqlite3_column_text() の戻り値が "bound" であること。
+    EXPECT_STREQ("bound", reinterpret_cast<const char *>(actual_ret_bound_name));
 
     // Cleanup
     sqlite3_app_sqlite3_finalize(select_stmt);

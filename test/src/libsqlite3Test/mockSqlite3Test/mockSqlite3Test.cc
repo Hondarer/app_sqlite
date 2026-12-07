@@ -64,10 +64,10 @@ TEST(mockSqlite3Test, overrides_result)
     sqlite3 *database = nullptr;         // [状態] - データベース ハンドル変数を初期化する。
 
     // Pre-Assert
-    EXPECT_CALL(mock_sqlite3, sqlite3_app_sqlite3_open(_, _, _, StrEq(":memory:"), &database))
-        .WillOnce(Return(
-            SQLITE_CANTOPEN)); // [Pre-Assert確認_異常系] - sqlite3_app_sqlite3_open() が ":memory:" と等しい文字列、&database を指定して 1 回呼び出されること。
+    // [Pre-Assert確認_異常系] - sqlite3_app_sqlite3_open() が ":memory:" と等しい文字列、&database を指定して 1 回呼び出されること。
     // [Pre-Assert手順] - sqlite3_app_sqlite3_open() から SQLITE_CANTOPEN を返す。
+    EXPECT_CALL(mock_sqlite3, sqlite3_app_sqlite3_open(_, _, _, StrEq(":memory:"), &database))
+        .WillOnce(Return(SQLITE_CANTOPEN));
 
     // Act
     int return_value = sqlite3_app_sqlite3_open(
@@ -75,8 +75,8 @@ TEST(mockSqlite3Test, overrides_result)
         &database); // [手順] - 戻り値を設定した Mock_sqlite3 を介して ":memory:" を指定して sqlite3_app_sqlite3_open() を呼び出す。
 
     // Assert
-    EXPECT_EQ(SQLITE_CANTOPEN,
-              return_value); // [確認_異常系] - sqlite3_app_sqlite3_open() の戻り値が SQLITE_CANTOPEN であること。
+    // [確認_異常系] - sqlite3_app_sqlite3_open() の戻り値が SQLITE_CANTOPEN であること。
+    EXPECT_EQ(SQLITE_CANTOPEN, return_value);
 }
 
 // 可変長引数を受け取る sqlite3_app_sqlite3_mprintf の既定動作が SQLite の処理へ委譲されることの確認
@@ -93,8 +93,8 @@ TEST(mockSqlite3Test, delegates_variadic_format_to_real)
 
     // Assert
     ASSERT_NE(nullptr, actual); // [確認_正常系] - sqlite3_app_sqlite3_mprintf() の戻り値が nullptr 以外であること。
-    EXPECT_STREQ("sqlite:3",
-                 actual); // [確認_正常系] - sqlite3_app_sqlite3_mprintf() の戻り値が "sqlite:3" であること。
+    // [確認_正常系] - sqlite3_app_sqlite3_mprintf() の戻り値が "sqlite:3" であること。
+    EXPECT_STREQ("sqlite:3", actual);
 
     // Cleanup
     sqlite3_app_sqlite3_free(actual);
@@ -107,10 +107,10 @@ TEST(mockSqlite3Test, overrides_variadic_config_result)
     NiceMock<Mock_sqlite3> mock_sqlite3; // [状態] - 既定動作の Mock_sqlite3 を生成する。
 
     // Pre-Assert
-    EXPECT_CALL(mock_sqlite3, sqlite3_app_sqlite3_config(_, _, _, SQLITE_CONFIG_MEMSTATUS, _))
-        .WillOnce(Return(
-            SQLITE_BUSY)); // [Pre-Assert確認_異常系] - sqlite3_app_sqlite3_config() が SQLITE_CONFIG_MEMSTATUS を指定して 1 回呼び出されること。
+    // [Pre-Assert確認_異常系] - sqlite3_app_sqlite3_config() が SQLITE_CONFIG_MEMSTATUS を指定して 1 回呼び出されること。
     // [Pre-Assert手順] - sqlite3_app_sqlite3_config() から SQLITE_BUSY を返す。
+    EXPECT_CALL(mock_sqlite3, sqlite3_app_sqlite3_config(_, _, _, SQLITE_CONFIG_MEMSTATUS, _))
+        .WillOnce(Return(SQLITE_BUSY));
 
     // Act
     int return_value = sqlite3_app_sqlite3_config(
@@ -118,8 +118,8 @@ TEST(mockSqlite3Test, overrides_variadic_config_result)
         0); // [手順] - 戻り値を設定した Mock_sqlite3 を介して SQLITE_CONFIG_MEMSTATUS を指定して sqlite3_app_sqlite3_config() を呼び出す。
 
     // Assert
-    EXPECT_EQ(SQLITE_BUSY,
-              return_value); // [確認_異常系] - sqlite3_app_sqlite3_config() の戻り値が SQLITE_BUSY であること。
+    // [確認_異常系] - sqlite3_app_sqlite3_config() の戻り値が SQLITE_BUSY であること。
+    EXPECT_EQ(SQLITE_BUSY, return_value);
 }
 
 // 実データベースを開かずに open / exec / close を単体隔離できることの確認
@@ -132,19 +132,18 @@ TEST(mockSqlite3Test, isolates_open_exec_close_without_real_database)
     sqlite3 *database = nullptr;        // [状態] - データベース ハンドル変数を初期化する。
 
     // Pre-Assert
-    EXPECT_CALL(mock_sqlite3, sqlite3_app_sqlite3_open(_, _, _, StrEq(":memory:"), _))
-        .WillOnce(DoAll(SetArgPointee<4>(fake_database), Return(SQLITE_OK)));
     // [Pre-Assert確認_正常系] - sqlite3_app_sqlite3_open() が ":memory:" と等しい文字列を指定して 1 回呼び出されること。
     // [Pre-Assert手順] - sqlite3_app_sqlite3_open() から、出力引数に fake_database を設定して SQLITE_OK を返す。
+    EXPECT_CALL(mock_sqlite3, sqlite3_app_sqlite3_open(_, _, _, StrEq(":memory:"), _))
+        .WillOnce(DoAll(SetArgPointee<4>(fake_database), Return(SQLITE_OK)));
+    // [Pre-Assert確認_正常系] - sqlite3_app_sqlite3_exec() が fake_database、"SELECT 1;" と等しい文字列、nullptr、nullptr、nullptr を指定して 1 回呼び出されること。
+    // [Pre-Assert手順] - sqlite3_app_sqlite3_exec() から SQLITE_OK を返す。
     EXPECT_CALL(mock_sqlite3,
                 sqlite3_app_sqlite3_exec(_, _, _, fake_database, StrEq("SELECT 1;"), nullptr, nullptr, nullptr))
-        .WillOnce(Return(
-            SQLITE_OK)); // [Pre-Assert確認_正常系] - sqlite3_app_sqlite3_exec() が fake_database、"SELECT 1;" と等しい文字列、nullptr、nullptr、nullptr を指定して 1 回呼び出されること。
-                         // [Pre-Assert手順] - sqlite3_app_sqlite3_exec() から SQLITE_OK を返す。
-    EXPECT_CALL(mock_sqlite3, sqlite3_app_sqlite3_close(_, _, _, fake_database))
-        .WillOnce(Return(
-            SQLITE_OK)); // [Pre-Assert確認_正常系] - sqlite3_app_sqlite3_close() が fake_database を指定して 1 回呼び出されること。
-                         // [Pre-Assert手順] - sqlite3_app_sqlite3_close() から SQLITE_OK を返す。
+        .WillOnce(Return(SQLITE_OK));
+    // [Pre-Assert確認_正常系] - sqlite3_app_sqlite3_close() が fake_database を指定して 1 回呼び出されること。
+    // [Pre-Assert手順] - sqlite3_app_sqlite3_close() から SQLITE_OK を返す。
+    EXPECT_CALL(mock_sqlite3, sqlite3_app_sqlite3_close(_, _, _, fake_database)).WillOnce(Return(SQLITE_OK));
 
     // Act
     int open_result = sqlite3_app_sqlite3_open(
@@ -168,22 +167,22 @@ TEST(mockSqlite3Test, injects_c_callsite_and_marks_function_pointer_as_unknown)
     NiceMock<Mock_sqlite3> mock_sqlite3;
 
     // Pre-Assert
+    // [Pre-Assert確認_正常系] - C 呼び出し元のファイル名、行番号、関数名 "namespace_test_direct_call" を指定して sqlite3_app_sqlite3_initialize() が 1 回呼び出されること。
+    // [Pre-Assert手順] - sqlite3_app_sqlite3_initialize() から SQLITE_OK を返す。
     EXPECT_CALL(mock_sqlite3,
                 sqlite3_app_sqlite3_initialize(StrEq(namespace_test_caller_file()), namespace_test_caller_line(),
                                                StrEq("namespace_test_direct_call")))
-        .WillOnce(Return(
-            SQLITE_OK)); // [Pre-Assert確認_正常系] - C 呼び出し元のファイル名、行番号、関数名 "namespace_test_direct_call" を指定して sqlite3_app_sqlite3_initialize() が 1 回呼び出されること。
-                         // [Pre-Assert手順] - sqlite3_app_sqlite3_initialize() から SQLITE_OK を返す。
+        .WillOnce(Return(SQLITE_OK));
+    // [Pre-Assert確認_正常系] - C++ 呼び出し元のファイル名、行番号、関数名 "namespace_test_cpp_direct_call" を指定して sqlite3_app_sqlite3_initialize() が 1 回呼び出されること。
+    // [Pre-Assert手順] - sqlite3_app_sqlite3_initialize() から SQLITE_OK を返す。
     EXPECT_CALL(mock_sqlite3, sqlite3_app_sqlite3_initialize(StrEq(namespace_test_cpp_caller_file()),
                                                              namespace_test_cpp_caller_line(),
                                                              StrEq("namespace_test_cpp_direct_call")))
-        .WillOnce(Return(
-            SQLITE_OK)); // [Pre-Assert確認_正常系] - C++ 呼び出し元のファイル名、行番号、関数名 "namespace_test_cpp_direct_call" を指定して sqlite3_app_sqlite3_initialize() が 1 回呼び出されること。
-                         // [Pre-Assert手順] - sqlite3_app_sqlite3_initialize() から SQLITE_OK を返す。
+        .WillOnce(Return(SQLITE_OK));
+    // [Pre-Assert確認_正常系] - "<unknown>"、0、"<unknown>" を指定して sqlite3_app_sqlite3_initialize() が 1 回呼び出されること。(関数ポインター経由で呼び出し元の情報が取得できないことの確認)
+    // [Pre-Assert手順] - sqlite3_app_sqlite3_initialize() から SQLITE_ERROR を返す。
     EXPECT_CALL(mock_sqlite3, sqlite3_app_sqlite3_initialize(StrEq("<unknown>"), 0, StrEq("<unknown>")))
-        .WillOnce(Return(
-            SQLITE_ERROR)); // [Pre-Assert確認_正常系] - "<unknown>"、0、"<unknown>" を指定して sqlite3_app_sqlite3_initialize() が 1 回呼び出されること。(関数ポインター経由で呼び出し元の情報が取得できないことの確認)
-                            // [Pre-Assert手順] - sqlite3_app_sqlite3_initialize() から SQLITE_ERROR を返す。
+        .WillOnce(Return(SQLITE_ERROR));
 
     // Act
     const int direct_result = namespace_test_direct_call();
@@ -207,14 +206,12 @@ TEST(mockSqlite3Test, provides_public_variables_without_real_library)
     const char *version = sqlite3_app_sqlite3_version; // [手順] - sqlite3_app_sqlite3_version を参照する。
 
     // Assert
-    EXPECT_STREQ(SQLITE_VERSION,
-                 version); // [確認_正常系] - sqlite3_app_sqlite3_version が SQLITE_VERSION と一致すること。
-    EXPECT_EQ(
-        nullptr,
-        sqlite3_app_sqlite3_temp_directory); // [確認_正常系] - sqlite3_app_sqlite3_temp_directory が nullptr であること。
-    EXPECT_EQ(
-        nullptr,
-        sqlite3_app_sqlite3_data_directory); // [確認_正常系] - sqlite3_app_sqlite3_data_directory が nullptr であること。
+    // [確認_正常系] - sqlite3_app_sqlite3_version が SQLITE_VERSION と一致すること。
+    EXPECT_STREQ(SQLITE_VERSION, version);
+    // [確認_正常系] - sqlite3_app_sqlite3_temp_directory が nullptr であること。
+    EXPECT_EQ(nullptr, sqlite3_app_sqlite3_temp_directory);
+    // [確認_正常系] - sqlite3_app_sqlite3_data_directory が nullptr であること。
+    EXPECT_EQ(nullptr, sqlite3_app_sqlite3_data_directory);
 }
 
 extern "C" int namespace_test_variadic_line(void);
@@ -226,12 +223,12 @@ TEST(mockSqlite3Test, preserves_variadic_caller_information)
     ::testing::NiceMock<Mock_sqlite3> mock;
 
     // Pre-Assert
+    // [Pre-Assert確認_正常系] - 呼び出し元のファイル名、行番号、関数名 "namespace_test_variadic_call"、SQLITE_CONFIG_SERIALIZED を指定して sqlite3_app_sqlite3_config() が 1 回呼び出されること。(可変長引数の入口が呼び出し元の情報を維持することの確認)
+    // [Pre-Assert手順] - sqlite3_app_sqlite3_config() から 17 を返す。
     EXPECT_CALL(mock, sqlite3_app_sqlite3_config(
                           ::testing::StrEq(namespace_test_caller_file()), namespace_test_variadic_line(),
                           ::testing::StrEq("namespace_test_variadic_call"), SQLITE_CONFIG_SERIALIZED, ::testing::_))
-        .WillOnce(::testing::Return(
-            17)); // [Pre-Assert確認_正常系] - 呼び出し元のファイル名、行番号、関数名 "namespace_test_variadic_call"、SQLITE_CONFIG_SERIALIZED を指定して sqlite3_app_sqlite3_config() が 1 回呼び出されること。(可変長引数の入口が呼び出し元の情報を維持することの確認)
-                  // [Pre-Assert手順] - sqlite3_app_sqlite3_config() から 17 を返す。
+        .WillOnce(::testing::Return(17));
 
     // Act / Assert
     EXPECT_EQ(17, namespace_test_variadic_call()); // [確認_正常系] - 設定した戻り値を返すこと。
