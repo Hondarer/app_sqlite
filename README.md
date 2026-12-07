@@ -76,7 +76,7 @@ SQLite 本体は Public Domain です。単体の `LICENSE` ファイルはア�
 ## サンプルとテスト
 
 - `prod/src/cmd/sqlite3/` : `shell.c` (生成物) から構築する公式 CLI シェル
-- `test/src/cmd/sqliteTest/` : 動作テスト
+- `test/src/integration/sqliteIntegrationTest/` : 動作テスト
 - `test/src/libsqlite3Test/mockSqlite3Test/` : SQLite API モックの動作テスト
 - `test/src/libsqlite3Test/exportTest/` : API 表、公開変数、Windows 固有シンボル、IDENT manifest、実ライブラリの全エクスポートが一致することを検出するテスト
 

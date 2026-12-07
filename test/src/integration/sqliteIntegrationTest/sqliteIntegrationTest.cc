@@ -2,12 +2,12 @@
 
 #include <sqlite3.h>
 
-class sqliteTest : public Test
+class sqliteIntegrationTest : public Test
 {
 };
 
 // CREATE、INSERT、SELECT が一連で成功することの確認
-TEST_F(sqliteTest, exec_create_insert_select_roundtrip)
+TEST_F(sqliteIntegrationTest, exec_create_insert_select_roundtrip)
 {
     // Arrange
     sqlite3 *db = nullptr; // [状態] - インメモリ DB (":memory:") へ接続するためのハンドルを用意する。
@@ -68,7 +68,7 @@ TEST_F(sqliteTest, exec_create_insert_select_roundtrip)
 }
 
 // 不正な SQL がエラーを返すことの確認
-TEST_F(sqliteTest, exec_invalid_sql_returns_error)
+TEST_F(sqliteIntegrationTest, exec_invalid_sql_returns_error)
 {
     // Arrange
     sqlite3 *db = nullptr; // [状態] - インメモリ DB へ接続するためのハンドルを用意する。
@@ -91,7 +91,7 @@ TEST_F(sqliteTest, exec_invalid_sql_returns_error)
 }
 
 // 整数と文字列のバインドが反映されることの確認
-TEST_F(sqliteTest, prepared_statement_bind_int_and_text)
+TEST_F(sqliteIntegrationTest, prepared_statement_bind_int_and_text)
 {
     // Arrange
     sqlite3 *db = nullptr; // [状態] - インメモリ DB へ接続し、バインド対象のテーブルを用意する。
