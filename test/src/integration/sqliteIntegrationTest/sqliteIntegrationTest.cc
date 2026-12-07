@@ -42,8 +42,8 @@ TEST_F(sqliteIntegrationTest, exec_create_insert_select_roundtrip)
     sqlite3_stmt *stmt = nullptr;
     // [手順] - SELECT 文を指定して sqlite3_app_sqlite3_prepare_v2() を呼び出す。
     int prepare_rc = sqlite3_app_sqlite3_prepare_v2(db, "SELECT id, name FROM t", -1, &stmt, nullptr);
-    ASSERT_EQ(SQLITE_OK,
-              prepare_rc); // [確認_正常系] - sqlite3_app_sqlite3_prepare_v2() の戻り値が SQLITE_OK であること。
+    // [確認_正常系] - sqlite3_app_sqlite3_prepare_v2() の戻り値が SQLITE_OK であること。
+    ASSERT_EQ(SQLITE_OK, prepare_rc);
     // [手順] - 1 行目を取得するため、stmt を指定して sqlite3_app_sqlite3_step() を呼び出す。
     int step_rc = sqlite3_app_sqlite3_step(stmt);
     ASSERT_EQ(SQLITE_ROW, step_rc); // [確認_正常系] - sqlite3_app_sqlite3_step() の戻り値が SQLITE_ROW であること。
@@ -115,9 +115,8 @@ TEST_F(sqliteIntegrationTest, prepared_statement_bind_int_and_text)
     sqlite3_app_sqlite3_prepare_v2(db, "SELECT id, name FROM t", -1, &select_stmt, nullptr);
     // [手順] - SELECT 文の select_stmt を指定して sqlite3_app_sqlite3_step() を呼び出す。
     int select_step_rc = sqlite3_app_sqlite3_step(select_stmt);
-    ASSERT_EQ(
-        SQLITE_ROW,
-        select_step_rc); // [確認_正常系] - SELECT 実行時の sqlite3_app_sqlite3_step() の戻り値が SQLITE_ROW であること。
+    // [確認_正常系] - SELECT 実行時の sqlite3_app_sqlite3_step() の戻り値が SQLITE_ROW であること。
+    ASSERT_EQ(SQLITE_ROW, select_step_rc);
     // [手順] - select_stmt と id 列の位置 0 を指定して sqlite3_app_sqlite3_column_int() を呼び出す。
     int actual_ret_bound_id = sqlite3_app_sqlite3_column_int(select_stmt, 0);
     // [手順] - select_stmt と name 列の位置 1 を指定して sqlite3_app_sqlite3_column_text() を呼び出す。
