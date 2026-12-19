@@ -397,9 +397,9 @@ int invoke_sqlite3_app_sqlite3_config(const char *caller_file, int caller_line, 
                                       int operation, va_list args)
 {
     int result;
-    if (_mock_sqlite3 != nullptr)
+    if (auto mock_call = TESTFW_MOCK_ACQUIRE(_mock_sqlite3); mock_call)
     {
-        result = _mock_sqlite3->sqlite3_app_sqlite3_config(caller_file, caller_line, caller_function, operation, args);
+        result = mock_call->sqlite3_app_sqlite3_config(caller_file, caller_line, caller_function, operation, args);
     }
     else
     {
@@ -413,9 +413,9 @@ int invoke_sqlite3_app_sqlite3_db_config(const char *caller_file, int caller_lin
                                          sqlite3 *database, int operation, va_list args)
 {
     int result;
-    if (_mock_sqlite3 != nullptr)
+    if (auto mock_call = TESTFW_MOCK_ACQUIRE(_mock_sqlite3); mock_call)
     {
-        result = _mock_sqlite3->sqlite3_app_sqlite3_db_config(caller_file, caller_line, caller_function, database,
+        result = mock_call->sqlite3_app_sqlite3_db_config(caller_file, caller_line, caller_function, database,
                                                               operation, args);
     }
     else
@@ -431,9 +431,9 @@ char *invoke_sqlite3_app_sqlite3_mprintf(const char *caller_file, int caller_lin
                                          const char *format, va_list args)
 {
     char *result;
-    if (_mock_sqlite3 != nullptr)
+    if (auto mock_call = TESTFW_MOCK_ACQUIRE(_mock_sqlite3); mock_call)
     {
-        result = _mock_sqlite3->sqlite3_app_sqlite3_mprintf(caller_file, caller_line, caller_function, format, args);
+        result = mock_call->sqlite3_app_sqlite3_mprintf(caller_file, caller_line, caller_function, format, args);
     }
     else
     {
@@ -447,9 +447,9 @@ char *invoke_sqlite3_app_sqlite3_snprintf(const char *caller_file, int caller_li
                                           int size, char *buffer, const char *format, va_list args)
 {
     char *result;
-    if (_mock_sqlite3 != nullptr)
+    if (auto mock_call = TESTFW_MOCK_ACQUIRE(_mock_sqlite3); mock_call)
     {
-        result = _mock_sqlite3->sqlite3_app_sqlite3_snprintf(caller_file, caller_line, caller_function, size, buffer,
+        result = mock_call->sqlite3_app_sqlite3_snprintf(caller_file, caller_line, caller_function, size, buffer,
                                                              format, args);
     }
     else
@@ -464,9 +464,9 @@ char *invoke_sqlite3_app_sqlite3_snprintf(const char *caller_file, int caller_li
 void invoke_sqlite3_app_sqlite3_str_appendf(const char *caller_file, int caller_line, const char *caller_function,
                                             sqlite3_str *string, const char *format, va_list args)
 {
-    if (_mock_sqlite3 != nullptr)
+    if (auto mock_call = TESTFW_MOCK_ACQUIRE(_mock_sqlite3); mock_call)
     {
-        _mock_sqlite3->sqlite3_app_sqlite3_str_appendf(caller_file, caller_line, caller_function, string, format, args);
+        mock_call->sqlite3_app_sqlite3_str_appendf(caller_file, caller_line, caller_function, string, format, args);
     }
     else
     {
@@ -478,9 +478,9 @@ void invoke_sqlite3_app_sqlite3_str_appendf(const char *caller_file, int caller_
 void invoke_sqlite3_app_sqlite3_log(const char *caller_file, int caller_line, const char *caller_function,
                                     int error_code, const char *format, va_list args)
 {
-    if (_mock_sqlite3 != nullptr)
+    if (auto mock_call = TESTFW_MOCK_ACQUIRE(_mock_sqlite3); mock_call)
     {
-        _mock_sqlite3->sqlite3_app_sqlite3_log(caller_file, caller_line, caller_function, error_code, format, args);
+        mock_call->sqlite3_app_sqlite3_log(caller_file, caller_line, caller_function, error_code, format, args);
     }
     else
     {
@@ -493,10 +493,10 @@ int invoke_sqlite3_app_sqlite3_test_control(const char *caller_file, int caller_
                                             int operation, va_list args)
 {
     int result;
-    if (_mock_sqlite3 != nullptr)
+    if (auto mock_call = TESTFW_MOCK_ACQUIRE(_mock_sqlite3); mock_call)
     {
         result =
-            _mock_sqlite3->sqlite3_app_sqlite3_test_control(caller_file, caller_line, caller_function, operation, args);
+            mock_call->sqlite3_app_sqlite3_test_control(caller_file, caller_line, caller_function, operation, args);
     }
     else
     {
@@ -511,9 +511,9 @@ int invoke_sqlite3_app_sqlite3_vtab_config(const char *caller_file, int caller_l
                                            sqlite3 *database, int operation, va_list args)
 {
     int result;
-    if (_mock_sqlite3 != nullptr)
+    if (auto mock_call = TESTFW_MOCK_ACQUIRE(_mock_sqlite3); mock_call)
     {
-        result = _mock_sqlite3->sqlite3_app_sqlite3_vtab_config(caller_file, caller_line, caller_function, database,
+        result = mock_call->sqlite3_app_sqlite3_vtab_config(caller_file, caller_line, caller_function, database,
                                                                 operation, args);
     }
     else
