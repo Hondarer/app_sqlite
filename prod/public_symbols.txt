@@ -113,6 +113,7 @@ sqlite3_get_clientdata
 sqlite3_get_table
 sqlite3_global_recover
 sqlite3_hard_heap_limit64
+sqlite3_incomplete
 sqlite3_initialize
 sqlite3_interrupt
 sqlite3_is_interrupted
@@ -170,6 +171,7 @@ sqlite3_result_int
 sqlite3_result_int64
 sqlite3_result_null
 sqlite3_result_pointer
+sqlite3_result_str
 sqlite3_result_subtype
 sqlite3_result_text
 sqlite3_result_text16
@@ -278,7 +280,6 @@ sqlite3_wal_hook
 sqlite3_win32_set_directory
 sqlite3_win32_set_directory8
 sqlite3_win32_set_directory16
-sqlite3_win32_is_nt
 sqlite3_win32_mbcs_to_utf8
 sqlite3_win32_mbcs_to_utf8_v2
 sqlite3_win32_sleep

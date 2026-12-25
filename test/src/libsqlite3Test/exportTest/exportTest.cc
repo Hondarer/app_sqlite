@@ -77,11 +77,10 @@ static const char *const kExpectedExportNames[] = {
 // SQLITE_WIN32_MALLOC 時の sqlite3_app_sqlite3_win32_compact_heap / sqlite3_app_sqlite3_win32_reset_heap も同様で、
 // 現行ビルドでは出ない。将来出た場合は同じ理由でこの一覧へ追加する。
 static const char *const kUnofficialWin32ExportNames[] = {
-    "sqlite3_app_sqlite3_win32_is_nt",           "sqlite3_app_sqlite3_win32_mbcs_to_utf8",
-    "sqlite3_app_sqlite3_win32_mbcs_to_utf8_v2", "sqlite3_app_sqlite3_win32_sleep",
-    "sqlite3_app_sqlite3_win32_unicode_to_utf8", "sqlite3_app_sqlite3_win32_utf8_to_mbcs",
-    "sqlite3_app_sqlite3_win32_utf8_to_mbcs_v2", "sqlite3_app_sqlite3_win32_utf8_to_unicode",
-    "sqlite3_app_sqlite3_win32_write_debug",
+    "sqlite3_app_sqlite3_win32_mbcs_to_utf8",    "sqlite3_app_sqlite3_win32_mbcs_to_utf8_v2",
+    "sqlite3_app_sqlite3_win32_sleep",           "sqlite3_app_sqlite3_win32_unicode_to_utf8",
+    "sqlite3_app_sqlite3_win32_utf8_to_mbcs",    "sqlite3_app_sqlite3_win32_utf8_to_mbcs_v2",
+    "sqlite3_app_sqlite3_win32_utf8_to_unicode", "sqlite3_app_sqlite3_win32_write_debug",
 };
 #endif /* PLATFORM_WINDOWS */
 

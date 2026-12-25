@@ -12,8 +12,8 @@ endif
 
 # upstream の一次ソース自体に残る警告だけを、このリーフで抑制する。
 ifdef PLATFORM_LINUX
-    CFLAGS   += -Wno-padded -Wno-cast-qual -Wno-undef -Wno-switch-default -Wno-missing-prototypes -Wno-missing-declarations -Wno-unused-parameter -Wno-conversion -Wno-sign-conversion
-    CXXFLAGS += -Wno-padded -Wno-cast-qual -Wno-undef -Wno-switch-default -Wno-missing-declarations -Wno-unused-parameter -Wno-conversion -Wno-sign-conversion
+    CFLAGS   += -Wno-padded -Wno-cast-qual -Wno-undef -Wno-switch-default -Wno-format-nonliteral -Wno-missing-prototypes -Wno-missing-declarations -Wno-unused-parameter -Wno-conversion -Wno-sign-conversion
+    CXXFLAGS += -Wno-padded -Wno-cast-qual -Wno-undef -Wno-switch-default -Wno-format-nonliteral -Wno-missing-declarations -Wno-unused-parameter -Wno-conversion -Wno-sign-conversion
 endif
 
 ifdef PLATFORM_WINDOWS

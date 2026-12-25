@@ -145,6 +145,7 @@ extern void * mock_sqlite3_app_sqlite3_get_clientdata(const char *caller_file, i
 extern int mock_sqlite3_app_sqlite3_get_table(const char *caller_file, int caller_line, const char *caller_function, sqlite3 * db, const char *zSql, char ***pazResult, int *pnRow, int *pnColumn, char **pzErrmsg);
 extern int mock_sqlite3_app_sqlite3_global_recover(const char *caller_file, int caller_line, const char *caller_function);
 extern sqlite3_int64 mock_sqlite3_app_sqlite3_hard_heap_limit64(const char *caller_file, int caller_line, const char *caller_function, sqlite3_int64 N);
+extern sqlite3_int64 mock_sqlite3_app_sqlite3_incomplete(const char *caller_file, int caller_line, const char *caller_function, const char *sql);
 extern int mock_sqlite3_app_sqlite3_initialize(const char *caller_file, int caller_line, const char *caller_function);
 extern void mock_sqlite3_app_sqlite3_interrupt(const char *caller_file, int caller_line, const char *caller_function, sqlite3 * arg1);
 extern int mock_sqlite3_app_sqlite3_is_interrupted(const char *caller_file, int caller_line, const char *caller_function, sqlite3 * arg1);
@@ -202,6 +203,7 @@ extern void mock_sqlite3_app_sqlite3_result_int(const char *caller_file, int cal
 extern void mock_sqlite3_app_sqlite3_result_int64(const char *caller_file, int caller_line, const char *caller_function, sqlite3_context * arg1, sqlite3_int64 arg2);
 extern void mock_sqlite3_app_sqlite3_result_null(const char *caller_file, int caller_line, const char *caller_function, sqlite3_context * arg1);
 extern void mock_sqlite3_app_sqlite3_result_pointer(const char *caller_file, int caller_line, const char *caller_function, sqlite3_context * arg1, void *arg2, const char *arg3, void (*arg4)(void *));
+extern void mock_sqlite3_app_sqlite3_result_str(const char *caller_file, int caller_line, const char *caller_function, sqlite3_context * arg1, sqlite3_str *arg2, int arg3);
 extern void mock_sqlite3_app_sqlite3_result_subtype(const char *caller_file, int caller_line, const char *caller_function, sqlite3_context * arg1, unsigned int arg2);
 extern void mock_sqlite3_app_sqlite3_result_text(const char *caller_file, int caller_line, const char *caller_function, sqlite3_context * arg1, const char *arg2, int arg3, void (*arg4)(void *));
 extern void mock_sqlite3_app_sqlite3_result_text16(const char *caller_file, int caller_line, const char *caller_function, sqlite3_context * arg1, const void *arg2, int arg3, void (*arg4)(void *));
@@ -664,6 +666,9 @@ extern int mock_sqlite3_app_sqlite3_vtab_config_variadic(const char *caller_file
 #ifdef sqlite3_app_sqlite3_hard_heap_limit64
 #undef sqlite3_app_sqlite3_hard_heap_limit64
 #endif
+#ifdef sqlite3_app_sqlite3_incomplete
+#undef sqlite3_app_sqlite3_incomplete
+#endif
 #ifdef sqlite3_app_sqlite3_initialize
 #undef sqlite3_app_sqlite3_initialize
 #endif
@@ -828,6 +833,9 @@ extern int mock_sqlite3_app_sqlite3_vtab_config_variadic(const char *caller_file
 #endif
 #ifdef sqlite3_app_sqlite3_result_pointer
 #undef sqlite3_app_sqlite3_result_pointer
+#endif
+#ifdef sqlite3_app_sqlite3_result_str
+#undef sqlite3_app_sqlite3_result_str
 #endif
 #ifdef sqlite3_app_sqlite3_result_subtype
 #undef sqlite3_app_sqlite3_result_subtype
@@ -1273,6 +1281,7 @@ extern int mock_sqlite3_app_sqlite3_vtab_config_variadic(const char *caller_file
 #define sqlite3_app_sqlite3_get_table(mock_arg0, mock_arg1, mock_arg2, mock_arg3, mock_arg4, mock_arg5) mock_sqlite3_app_sqlite3_get_table(__FILE__, __LINE__, __func__, mock_arg0, mock_arg1, mock_arg2, mock_arg3, mock_arg4, mock_arg5)
 #define sqlite3_app_sqlite3_global_recover() mock_sqlite3_app_sqlite3_global_recover(__FILE__, __LINE__, __func__)
 #define sqlite3_app_sqlite3_hard_heap_limit64(mock_arg0) mock_sqlite3_app_sqlite3_hard_heap_limit64(__FILE__, __LINE__, __func__, mock_arg0)
+#define sqlite3_app_sqlite3_incomplete(mock_arg0) mock_sqlite3_app_sqlite3_incomplete(__FILE__, __LINE__, __func__, mock_arg0)
 #define sqlite3_app_sqlite3_initialize() mock_sqlite3_app_sqlite3_initialize(__FILE__, __LINE__, __func__)
 #define sqlite3_app_sqlite3_interrupt(mock_arg0) mock_sqlite3_app_sqlite3_interrupt(__FILE__, __LINE__, __func__, mock_arg0)
 #define sqlite3_app_sqlite3_is_interrupted(mock_arg0) mock_sqlite3_app_sqlite3_is_interrupted(__FILE__, __LINE__, __func__, mock_arg0)
@@ -1328,6 +1337,7 @@ extern int mock_sqlite3_app_sqlite3_vtab_config_variadic(const char *caller_file
 #define sqlite3_app_sqlite3_result_int64(mock_arg0, mock_arg1) mock_sqlite3_app_sqlite3_result_int64(__FILE__, __LINE__, __func__, mock_arg0, mock_arg1)
 #define sqlite3_app_sqlite3_result_null(mock_arg0) mock_sqlite3_app_sqlite3_result_null(__FILE__, __LINE__, __func__, mock_arg0)
 #define sqlite3_app_sqlite3_result_pointer(mock_arg0, mock_arg1, mock_arg2, mock_arg3) mock_sqlite3_app_sqlite3_result_pointer(__FILE__, __LINE__, __func__, mock_arg0, mock_arg1, mock_arg2, mock_arg3)
+#define sqlite3_app_sqlite3_result_str(mock_arg0, mock_arg1, mock_arg2) mock_sqlite3_app_sqlite3_result_str(__FILE__, __LINE__, __func__, mock_arg0, mock_arg1, mock_arg2)
 #define sqlite3_app_sqlite3_result_subtype(mock_arg0, mock_arg1) mock_sqlite3_app_sqlite3_result_subtype(__FILE__, __LINE__, __func__, mock_arg0, mock_arg1)
 #define sqlite3_app_sqlite3_result_text(mock_arg0, mock_arg1, mock_arg2, mock_arg3) mock_sqlite3_app_sqlite3_result_text(__FILE__, __LINE__, __func__, mock_arg0, mock_arg1, mock_arg2, mock_arg3)
 #define sqlite3_app_sqlite3_result_text16(mock_arg0, mock_arg1, mock_arg2, mock_arg3) mock_sqlite3_app_sqlite3_result_text16(__FILE__, __LINE__, __func__, mock_arg0, mock_arg1, mock_arg2, mock_arg3)
