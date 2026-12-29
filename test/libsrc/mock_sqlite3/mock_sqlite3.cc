@@ -133,30 +133,27 @@ Mock_sqlite3::Mock_sqlite3()
 {
 #define MOCK_SQLITE3_RET(return_type, original_name, api_name, parameters, arguments, mock_parameters, mock_arguments, \
                          matchers) \
-    ON_CALL(*this, api_name matchers).WillByDefault(Invoke(delegate_real_##api_name));
+    ON_CALL(*this, api_name matchers).WillByDefault(delegate_real_##api_name);
 #define MOCK_SQLITE3_VOID(return_type, original_name, api_name, parameters, arguments, mock_parameters, \
                           mock_arguments, matchers) \
-    ON_CALL(*this, api_name matchers).WillByDefault(Invoke(delegate_real_##api_name));
+    ON_CALL(*this, api_name matchers).WillByDefault(delegate_real_##api_name);
 #include <mock_sqlite3_api_table.h>
 #undef MOCK_SQLITE3_VOID
 #undef MOCK_SQLITE3_RET
 
-    ON_CALL(*this, sqlite3_app_sqlite3_config(_, _, _, _, _))
-        .WillByDefault(Invoke(delegate_real_sqlite3_app_sqlite3_config));
+    ON_CALL(*this, sqlite3_app_sqlite3_config(_, _, _, _, _)).WillByDefault(delegate_real_sqlite3_app_sqlite3_config);
     ON_CALL(*this, sqlite3_app_sqlite3_db_config(_, _, _, _, _, _))
-        .WillByDefault(Invoke(delegate_real_sqlite3_app_sqlite3_db_config));
-    ON_CALL(*this, sqlite3_app_sqlite3_mprintf(_, _, _, _, _))
-        .WillByDefault(Invoke(delegate_real_sqlite3_app_sqlite3_mprintf));
+        .WillByDefault(delegate_real_sqlite3_app_sqlite3_db_config);
+    ON_CALL(*this, sqlite3_app_sqlite3_mprintf(_, _, _, _, _)).WillByDefault(delegate_real_sqlite3_app_sqlite3_mprintf);
     ON_CALL(*this, sqlite3_app_sqlite3_snprintf(_, _, _, _, _, _, _))
-        .WillByDefault(Invoke(delegate_real_sqlite3_app_sqlite3_snprintf));
+        .WillByDefault(delegate_real_sqlite3_app_sqlite3_snprintf);
     ON_CALL(*this, sqlite3_app_sqlite3_str_appendf(_, _, _, _, _, _))
-        .WillByDefault(Invoke(delegate_real_sqlite3_app_sqlite3_str_appendf));
-    ON_CALL(*this, sqlite3_app_sqlite3_log(_, _, _, _, _, _))
-        .WillByDefault(Invoke(delegate_real_sqlite3_app_sqlite3_log));
+        .WillByDefault(delegate_real_sqlite3_app_sqlite3_str_appendf);
+    ON_CALL(*this, sqlite3_app_sqlite3_log(_, _, _, _, _, _)).WillByDefault(delegate_real_sqlite3_app_sqlite3_log);
     ON_CALL(*this, sqlite3_app_sqlite3_test_control(_, _, _, _, _))
-        .WillByDefault(Invoke(delegate_real_sqlite3_app_sqlite3_test_control));
+        .WillByDefault(delegate_real_sqlite3_app_sqlite3_test_control);
     ON_CALL(*this, sqlite3_app_sqlite3_vtab_config(_, _, _, _, _, _))
-        .WillByDefault(Invoke(delegate_real_sqlite3_app_sqlite3_vtab_config));
+        .WillByDefault(delegate_real_sqlite3_app_sqlite3_vtab_config);
     TESTFW_REGISTER_MOCK_INSTANCE(_mock_sqlite3);
 }
 
