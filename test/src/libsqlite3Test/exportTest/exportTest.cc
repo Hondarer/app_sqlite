@@ -93,6 +93,7 @@ TEST(exportTest, sqlite3_symbols_match_api_table)
 #if defined(PLATFORM_WINDOWS)
     // [状態] - sqlite3.h に無い Windows 固有シンボルを期待値へ追加する。
     expected.insert(std::begin(kUnofficialWin32ExportNames), std::end(kUnofficialWin32ExportNames));
+
     // [状態] - IDENT manifest シンボル名を期待値へ追加する。
     expected.insert(testing::identManifestSymbolName("libsqlite3_app" TESTFW_SHARED_LIBRARY_EXTENSION));
 #endif /* PLATFORM_WINDOWS */

@@ -146,6 +146,7 @@ int delegate_real_sqlite3_app_sqlite3_db_config(const char *caller_file, int cal
     {
         return real_fn(database, operation, va_arg(args, const char *));
     }
+
     if (operation == SQLITE_DBCONFIG_LOOKASIDE)
     {
         void *buffer = va_arg(args, void *);
@@ -153,12 +154,14 @@ int delegate_real_sqlite3_app_sqlite3_db_config(const char *caller_file, int cal
         int count = va_arg(args, int);
         return real_fn(database, operation, buffer, size, count);
     }
+
     if (operation == SQLITE_DBCONFIG_FP_DIGITS || is_db_flag_operation(operation))
     {
         int value = va_arg(args, int);
         int *result = va_arg(args, int *);
         return real_fn(database, operation, value, result);
     }
+
     return real_fn(database, operation);
 }
 
@@ -276,6 +279,7 @@ int delegate_real_sqlite3_app_sqlite3_test_control(const char *caller_file, int 
             localtime_callback_fn callback = va_arg(args, localtime_callback_fn);
             return real_fn(operation, enabled, callback);
         }
+
         return real_fn(operation, enabled);
     }
     case SQLITE_TESTCTRL_VDBE_COVERAGE:
@@ -351,6 +355,7 @@ int delegate_real_sqlite3_app_sqlite3_vtab_config(const char *caller_file, int c
     {
         return real_fn(database, operation, va_arg(args, int));
     }
+
     return real_fn(database, operation);
 }
 
@@ -363,6 +368,7 @@ int invoke_sqlite3_app_sqlite3_config(const char *caller_file, int caller_line, 
     const testfw::MockTrace trace = testfw::MockTraceFunction("sqlite3_app_sqlite3_config")
                                         .withCaller(caller_file, caller_line, caller_function, operation);
     int result;
+
     if (auto mock_call = TESTFW_MOCK_ACQUIRE(_mock_sqlite3); mock_call)
     {
         result = mock_call->sqlite3_app_sqlite3_config(caller_file, caller_line, caller_function, operation, args);
@@ -371,7 +377,9 @@ int invoke_sqlite3_app_sqlite3_config(const char *caller_file, int caller_line, 
     {
         result = delegate_real_sqlite3_app_sqlite3_config(caller_file, caller_line, caller_function, operation, args);
     }
+
     trace.finish(result);
+
     return result;
 }
 
@@ -381,6 +389,7 @@ int invoke_sqlite3_app_sqlite3_db_config(const char *caller_file, int caller_lin
     const testfw::MockTrace trace = testfw::MockTraceFunction("sqlite3_app_sqlite3_db_config")
                                         .withCaller(caller_file, caller_line, caller_function, database, operation);
     int result;
+
     if (auto mock_call = TESTFW_MOCK_ACQUIRE(_mock_sqlite3); mock_call)
     {
         result = mock_call->sqlite3_app_sqlite3_db_config(caller_file, caller_line, caller_function, database,
@@ -391,7 +400,9 @@ int invoke_sqlite3_app_sqlite3_db_config(const char *caller_file, int caller_lin
         result = delegate_real_sqlite3_app_sqlite3_db_config(caller_file, caller_line, caller_function, database,
                                                              operation, args);
     }
+
     trace.finish(result);
+
     return result;
 }
 
@@ -401,6 +412,7 @@ char *invoke_sqlite3_app_sqlite3_mprintf(const char *caller_file, int caller_lin
     const testfw::MockTrace trace = testfw::MockTraceFunction("sqlite3_app_sqlite3_mprintf")
                                         .withCaller(caller_file, caller_line, caller_function, format);
     char *result;
+
     if (auto mock_call = TESTFW_MOCK_ACQUIRE(_mock_sqlite3); mock_call)
     {
         result = mock_call->sqlite3_app_sqlite3_mprintf(caller_file, caller_line, caller_function, format, args);
@@ -409,7 +421,9 @@ char *invoke_sqlite3_app_sqlite3_mprintf(const char *caller_file, int caller_lin
     {
         result = delegate_real_sqlite3_app_sqlite3_mprintf(caller_file, caller_line, caller_function, format, args);
     }
+
     trace.finish(result);
+
     return result;
 }
 
@@ -419,6 +433,7 @@ char *invoke_sqlite3_app_sqlite3_snprintf(const char *caller_file, int caller_li
     const testfw::MockTrace trace = testfw::MockTraceFunction("sqlite3_app_sqlite3_snprintf")
                                         .withCaller(caller_file, caller_line, caller_function, size, buffer, format);
     char *result;
+
     if (auto mock_call = TESTFW_MOCK_ACQUIRE(_mock_sqlite3); mock_call)
     {
         result = mock_call->sqlite3_app_sqlite3_snprintf(caller_file, caller_line, caller_function, size, buffer,
@@ -429,7 +444,9 @@ char *invoke_sqlite3_app_sqlite3_snprintf(const char *caller_file, int caller_li
         result = delegate_real_sqlite3_app_sqlite3_snprintf(caller_file, caller_line, caller_function, size, buffer,
                                                             format, args);
     }
+
     trace.finish(result);
+
     return result;
 }
 
@@ -438,6 +455,7 @@ void invoke_sqlite3_app_sqlite3_str_appendf(const char *caller_file, int caller_
 {
     const testfw::MockTrace trace = testfw::MockTraceFunction("sqlite3_app_sqlite3_str_appendf")
                                         .withCaller(caller_file, caller_line, caller_function, string, format);
+
     if (auto mock_call = TESTFW_MOCK_ACQUIRE(_mock_sqlite3); mock_call)
     {
         mock_call->sqlite3_app_sqlite3_str_appendf(caller_file, caller_line, caller_function, string, format, args);
@@ -446,6 +464,7 @@ void invoke_sqlite3_app_sqlite3_str_appendf(const char *caller_file, int caller_
     {
         delegate_real_sqlite3_app_sqlite3_str_appendf(caller_file, caller_line, caller_function, string, format, args);
     }
+
     trace.finish();
 }
 
@@ -454,6 +473,7 @@ void invoke_sqlite3_app_sqlite3_log(const char *caller_file, int caller_line, co
 {
     const testfw::MockTrace trace = testfw::MockTraceFunction("sqlite3_app_sqlite3_log")
                                         .withCaller(caller_file, caller_line, caller_function, error_code, format);
+
     if (auto mock_call = TESTFW_MOCK_ACQUIRE(_mock_sqlite3); mock_call)
     {
         mock_call->sqlite3_app_sqlite3_log(caller_file, caller_line, caller_function, error_code, format, args);
@@ -462,6 +482,7 @@ void invoke_sqlite3_app_sqlite3_log(const char *caller_file, int caller_line, co
     {
         delegate_real_sqlite3_app_sqlite3_log(caller_file, caller_line, caller_function, error_code, format, args);
     }
+
     trace.finish();
 }
 
@@ -471,6 +492,7 @@ int invoke_sqlite3_app_sqlite3_test_control(const char *caller_file, int caller_
     const testfw::MockTrace trace = testfw::MockTraceFunction("sqlite3_app_sqlite3_test_control")
                                         .withCaller(caller_file, caller_line, caller_function, operation);
     int result;
+
     if (auto mock_call = TESTFW_MOCK_ACQUIRE(_mock_sqlite3); mock_call)
     {
         result =
@@ -481,7 +503,9 @@ int invoke_sqlite3_app_sqlite3_test_control(const char *caller_file, int caller_
         result =
             delegate_real_sqlite3_app_sqlite3_test_control(caller_file, caller_line, caller_function, operation, args);
     }
+
     trace.finish(result);
+
     return result;
 }
 
@@ -491,6 +515,7 @@ int invoke_sqlite3_app_sqlite3_vtab_config(const char *caller_file, int caller_l
     const testfw::MockTrace trace = testfw::MockTraceFunction("sqlite3_app_sqlite3_vtab_config")
                                         .withCaller(caller_file, caller_line, caller_function, database, operation);
     int result;
+
     if (auto mock_call = TESTFW_MOCK_ACQUIRE(_mock_sqlite3); mock_call)
     {
         result = mock_call->sqlite3_app_sqlite3_vtab_config(caller_file, caller_line, caller_function, database,
@@ -501,7 +526,9 @@ int invoke_sqlite3_app_sqlite3_vtab_config(const char *caller_file, int caller_l
         result = delegate_real_sqlite3_app_sqlite3_vtab_config(caller_file, caller_line, caller_function, database,
                                                                operation, args);
     }
+
     trace.finish(result);
+
     return result;
 }
 } // namespace
@@ -519,6 +546,7 @@ extern "C" int mock_sqlite3_app_sqlite3_config_variadic(const char *caller_file,
     va_start(args, operation);
     int result = invoke_sqlite3_app_sqlite3_config(caller_file, caller_line, caller_function, operation, args);
     va_end(args);
+
     return result;
 }
 
@@ -528,6 +556,7 @@ SQLITE_MOCK_PUBLIC(int, sqlite3_app_sqlite3_config, int operation, ...)
     va_start(args, operation);
     int result = invoke_sqlite3_app_sqlite3_config("<unknown>", 0, "<unknown>", operation, args);
     va_end(args);
+
     return result;
 }
 
@@ -540,6 +569,7 @@ extern "C" int mock_sqlite3_app_sqlite3_db_config_variadic(const char *caller_fi
     int result =
         invoke_sqlite3_app_sqlite3_db_config(caller_file, caller_line, caller_function, database, operation, args);
     va_end(args);
+
     return result;
 }
 
@@ -549,6 +579,7 @@ SQLITE_MOCK_PUBLIC(int, sqlite3_app_sqlite3_db_config, sqlite3 *database, int op
     va_start(args, operation);
     int result = invoke_sqlite3_app_sqlite3_db_config("<unknown>", 0, "<unknown>", database, operation, args);
     va_end(args);
+
     return result;
 }
 
@@ -559,6 +590,7 @@ extern "C" char *mock_sqlite3_app_sqlite3_mprintf_variadic(const char *caller_fi
     va_start(args, format);
     char *result = invoke_sqlite3_app_sqlite3_mprintf(caller_file, caller_line, caller_function, format, args);
     va_end(args);
+
     return result;
 }
 
@@ -568,6 +600,7 @@ SQLITE_MOCK_PUBLIC(char *, sqlite3_app_sqlite3_mprintf, const char *format, ...)
     va_start(args, format);
     char *result = invoke_sqlite3_app_sqlite3_mprintf("<unknown>", 0, "<unknown>", format, args);
     va_end(args);
+
     return result;
 }
 
@@ -580,6 +613,7 @@ extern "C" char *mock_sqlite3_app_sqlite3_snprintf_variadic(const char *caller_f
     char *result =
         invoke_sqlite3_app_sqlite3_snprintf(caller_file, caller_line, caller_function, size, buffer, format, args);
     va_end(args);
+
     return result;
 }
 
@@ -589,6 +623,7 @@ SQLITE_MOCK_PUBLIC(char *, sqlite3_app_sqlite3_snprintf, int size, char *buffer,
     va_start(args, format);
     char *result = invoke_sqlite3_app_sqlite3_snprintf("<unknown>", 0, "<unknown>", size, buffer, format, args);
     va_end(args);
+
     return result;
 }
 
@@ -635,6 +670,7 @@ extern "C" int mock_sqlite3_app_sqlite3_test_control_variadic(const char *caller
     va_start(args, operation);
     int result = invoke_sqlite3_app_sqlite3_test_control(caller_file, caller_line, caller_function, operation, args);
     va_end(args);
+
     return result;
 }
 
@@ -644,6 +680,7 @@ SQLITE_MOCK_PUBLIC(int, sqlite3_app_sqlite3_test_control, int operation, ...)
     va_start(args, operation);
     int result = invoke_sqlite3_app_sqlite3_test_control("<unknown>", 0, "<unknown>", operation, args);
     va_end(args);
+
     return result;
 }
 
@@ -656,6 +693,7 @@ extern "C" int mock_sqlite3_app_sqlite3_vtab_config_variadic(const char *caller_
     int result =
         invoke_sqlite3_app_sqlite3_vtab_config(caller_file, caller_line, caller_function, database, operation, args);
     va_end(args);
+
     return result;
 }
 
@@ -665,6 +703,7 @@ SQLITE_MOCK_PUBLIC(int, sqlite3_app_sqlite3_vtab_config, sqlite3 *database, int 
     va_start(args, operation);
     int result = invoke_sqlite3_app_sqlite3_vtab_config("<unknown>", 0, "<unknown>", database, operation, args);
     va_end(args);
+
     return result;
 }
 
